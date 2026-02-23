@@ -28,7 +28,7 @@ public class WebSecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req ->
-                                req.requestMatchers("/v1/books/**").permitAll()
+                                req.requestMatchers("/v1/books/**","/v1/users/**").permitAll()
                                 .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .userDetailsService(userDetailsService)
